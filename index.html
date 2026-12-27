@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>DTM Studio — продуктовая 3D-анимация для брендов</title>
+  <meta name="description" content="Создаём рекламные 3D-ролики, анимацию для сайтов и продуктовые рендеры. От идеи и раскадровки до готовых материалов для запуска. Москва.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14'/%3E%3Cpath fill='%23ff5818' fill-rule='evenodd' d='M18 14h16c28 0 23 36-2 36H11zm9 10-3 16h6c13 0 15-16 4-16z'/%3E%3C/svg%3E">
+  <script>try { if (localStorage.getItem("dtm-color")==="light") document.documentElement.dataset.theme="light" } catch {}</script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 132 36">
+    <g fill="currentColor" transform="translate(7 2) skewX(-11)">
+      <path fill-rule="evenodd" d="M0 0h18q18 0 18 16T18 32H0zm11 9v14h6q8 0 8-7t-8-7z"/>
+      <path d="M34 0h33v9H56v23H45V9H34zM69 0h14l7 16 7-16h14v32h-10V14l-8 18h-6l-8-18v18H69z"/>
+    </g>
+    <path fill="currentColor" d="M119 2h5v1h-2v5h-1V3h-2zM125 2h1.5l1.5 3.2 1.5-3.2h1.5v6h-1V3.7l-1.6 3.4h-.8L126 3.7V8h-1z"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+</svg>
+<main>
+<section class="hero" id="home" aria-label="Избранные проекты" aria-roledescription="Карусель">
+  <div class="stills" aria-hidden="true">
+    <div class="slide active"><img class="night" src="assets/portrait.webp" alt="" fetchpriority="high"><img class="day" src="assets/day.webp" alt=""></div>
+    <div class="slide"><img src="assets/scene0.webp" alt=""></div>
+    <div class="slide"><img src="assets/scene1.webp" alt=""></div>
+    <div class="slide"><img src="assets/scene2.webp" alt=""></div>
+  </div>
+  <header class="bar">
+    <a class="brand" href="#home" aria-label="DTM Studio"><svg><use href="#mark"/></svg><span>Студия продуктовой<br>3D-анимации</span></a>
+    <nav id="nav" aria-label="Разделы сайта"><a href="#projects">Проекты</a><a href="#studio">Студия</a><a href="#contacts">Контакты</a></nav>
+    <div class="actions">
+      <button class="theme" aria-label="Включить светлую тему">
+        <svg class="ico sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="ico moon" viewBox="0 0 24 24"><path d="M21.5 14A9.8 9.8 0 0 1 10 2.5a9.7 9.7 0 1 0 11.5 11.5Z"/></svg>
+      </button>
+      <button class="link" data-contact>Обсудить проект<svg class="ico"><use href="#up"/></svg></button>
+      <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="intro">
+    <div class="headline" aria-live="polite" aria-atomic="true">
+      <div class="eyebrow"><i></i>Концепт &nbsp;/&nbsp; <span>Спортивная оптика</span></div>
+      <h1><button class="title" aria-label="Открыть концепт Red Shift">Red Shift</button></h1>
+    </div>
+    <a class="jump" href="#projects"><span class="round"><svg class="ico"><use href="#arrow"/></svg></span>Наши проекты</a>
+  </div>
+  <div class="rail">
+    <div class="chapters">
+      <button class="chapter" aria-current="true"><small>01</small>Red Shift</button>
+      <button class="chapter"><small>02</small>Sol</button>
+      <button class="chapter"><small>03</small>Forma</button>
+      <button class="chapter"><small>04</small>Pulse</button>
+    </div>
+    <div class="count"><b>01</b><div class="track"></div>04</div>
+    <div class="controls">
+      <button class="round prev" aria-label="Предыдущий проект"><svg class="ico"><use href="#arrow"/></svg></button>
+      <button class="round next" aria-label="Следующий проект"><svg class="ico"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="wrap" id="projects">
+  <div class="section-head"><h2>Другие концепты</h2><button class="link" data-reel><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2 1 15 8 2 15Z"/></svg>Смотреть шоурил</button></div>
+  <div class="works">
+    <button class="card" hidden data-story="Закат отражается в зеркальной линзе. Камера приближается, пока горный хребет не заполняет весь кадр. На рассвете возвращаемся к очкам и рассматриваем форму оправы в холодном свете.">
+      <img src="assets/product.webp" loading="lazy" alt="Красные спортивные очки с титановой оправой">
+      <span class="credit"><small>Спортивная оптика</small><b>Red Shift</b></span><svg class="ico"><use href="#up"/></svg>
+    </button>
+    <button class="card" data-story="Солнечный луч проходит сквозь янтарное стекло. Камера движется вдоль рёбер флакона. В финале блики сходятся на названии аромата.">
+      <img loading="lazy" alt="Флакон аромата Sol в лучах солнца">
+      <span class="credit"><small>Парфюмерия</small><b>Sol</b></span><svg class="ico"><use href="#up"/></svg>
+    </button>
+    <button class="card" data-story="Синий свет скользит по граням кристаллов. Из них появляются две карты. Один поворот камеры показывает разницу между матовым металлом и зеркальной кромкой.">
+      <img loading="lazy" alt="Две банковские карты среди синих кристаллов">
+      <span class="credit"><small>Финансы</small><b>Forma</b></span><svg class="ico"><use href="#up"/></svg>
+    </button>
+    <button class="card" data-story="С первым ударом баса металлические частицы поднимаются волной. В ритме трека они рисуют расходящиеся круги вокруг наушника и замирают в паузе.">
+      <img loading="lazy" alt="Наушник Pulse над волной металлических частиц">
+      <span class="credit"><small>Аудиотехника</small><b>Pulse</b></span><svg class="ico"><use href="#up"/></svg>
+    </button>
+  </div>
+  <p class="note">Концепты созданы с помощью ИИ. В шоуриле — работы арт-директора DTM.</p>
+</section>
+<section id="studio" class="wrap">
+  <figure><img loading="lazy" src="assets/crew.webp" alt="Иллюстрация обсуждения 3D-сцены за монитором"><figcaption>ИИ-иллюстрация</figcaption></figure>
+  <div class="about">
+    <div class="studio-head">DTM Studio <small>Москва</small></div>
+    <h2>Четыре человека.<br>От идеи до рендера.</h2>
+    <p>Мы создаём рекламные 3D-ролики. За идею, визуальный стиль и финальный монтаж отвечает арт-директор Булат Бакиров.</p>
+    <button class="link" data-contact>Обсудить проект<svg class="ico"><use href="#up"/></svg></button>
+  </div>
+</section>
+</main>
+<footer id="contacts" class="wrap">
+  <a class="brand" href="#home" aria-label="DTM Studio, наверх"><svg><use href="#mark"/></svg></a>
+  <a href="https://t.me/bakirov_bulat" target="_blank" rel="noopener">Telegram</a><span>/</span><a href="https://www.behance.net/bakirov_bulat" target="_blank" rel="noopener">Behance</a>
+</footer>
+<template id="dismiss"><button class="round close" aria-label="Закрыть" autofocus><svg class="ico"><use href="#close"/></svg></button></template>
+<dialog id="reel" aria-labelledby="reel-title">
+  <video controls playsinline preload="none" src="assets/reel.mp4" aria-label="Шоурил Булата Бакирова"></video>
+  <div class="movie-info" id="reel-title">Булат Бакиров · Шоурил <span>Без звука</span></div>
+</dialog>
+<dialog id="project" aria-labelledby="concept-name">
+  <img alt="">
+  <div class="inner"><div class="eyebrow"><i></i>Идея ролика</div><h3 id="concept-name"></h3><p></p><button class="pill" data-contact>Обсудить похожий проект <svg class="ico"><use href="#up"/></svg></button></div>
+</dialog>
+<dialog id="contact" aria-labelledby="brief-title">
+  <div class="inner">
+    <div class="eyebrow"><i></i>DTM Studio</div>
+    <h3 id="brief-title">Обсудить проект</h3>
+    <p>Опишите задачу в двух словах. В Telegram откроется черновик — его можно изменить перед отправкой.</p>
+    <form>
+      <label>Продукт и задача<textarea maxlength="600" name="task" rows="3" placeholder="Например, показать новую линейку наушников в ролике для сайта"></textarea></label>
+      <label>Срок и бюджет, если известны<input maxlength="120" type="text" name="scope" placeholder="Например, к началу сентября"></label>
+      <button class="pill">Перейти в Telegram <svg class="ico"><use href="#up"/></svg></button>
+    </form>
+    <a href="https://t.me/bakirov_bulat" rel="noopener" target="_blank" class="direct">Написать напрямую @bakirov_bulat</a>
+  </div>
+</dialog>
+</body>
+</html>
