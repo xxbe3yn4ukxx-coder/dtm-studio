@@ -26,12 +26,11 @@ function select(index) {
   });
   const title = cards[current].querySelector('b').textContent;
   $('.title').textContent = title;
-  $('.title').setAttribute('aria-label','Открыть концепт '+title);
+  $('.hero').dataset.project = current;
+  $('.title').setAttribute('aria-label','Открыть проект '+title);
   $('.headline .eyebrow span').textContent = cards[current].querySelector('small').textContent;
   $('.count b').textContent = String(current + 1).padStart(2, '0');
   $('.track').style.setProperty('--offset', current * 100 + '%');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    $('.headline').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
 }
 cards.forEach((card,i)=>{
   if(i) card.querySelector('img').src=slides[i].querySelector('img').src;
@@ -111,7 +110,7 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(form);
   const draft = ['Булат, здравствуйте! Хочу обсудить 3D-проект с DTM Studio.',
-    reference && 'Понравился концепт «' + reference + '».',
+    reference && 'Понравился проект «' + reference + '».',
     data.get('task').trim(), data.get('scope').trim()].filter(Boolean).join('\n');
   window.open($('.direct').href + '?text=' + encodeURIComponent(draft), '_blank', 'noopener,noreferrer');
 });
