@@ -16,27 +16,47 @@ theme.onclick = () => {
   setTheme(document.documentElement.dataset.theme !== 'light');
   try {localStorage.setItem('dtm-color', document.documentElement.dataset.theme);} catch {}
 };
-let current = 0;
-function select(index) {
-  current = (index + slides.length) % slides.length;
-  slides.forEach((element,i) => {
-    element.classList.toggle('active', i === current);
-    cards[i].hidden = i === current;
-    tabs[i].setAttribute('aria-current', String(i===current));
-  });
-  const title = cards[current].querySelector('b').textContent;
-  $('.title').textContent = title;
-  $('.hero').dataset.project = current;
-  $('.title').setAttribute('aria-label','Открыть проект '+title);
-  $('.headline .eyebrow span').textContent = cards[current].querySelector('small').textContent;
-  $('.count b').textContent = String(current + 1).padStart(2, '0');
-  $('.track').style.setProperty('--offset', current * 100 + '%');
+const bg = $('.backfilm');
+const movie = $('#reel video');
+const player = $('#reel');
+const pause = $('.pause-film');
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+let visible = true;
+let current = -1;
+function playback(){
+  if (paused || current !== -1 || !visible || document.hidden || player.open) return bg.pause();
+  if (!bg.src) bg.src = movie.src;
+  bg.play().catch(e => { if(e.name !== 'AbortError'){paused=true; renderPause();} });
 }
-cards.forEach((card,i)=>{
-  if(i) card.querySelector('img').src=slides[i].querySelector('img').src;
-  tabs[i].onclick = () => i===current ? card.click() : select(i);
-});
-$('.title').onclick = () => cards[current].click();
+function renderPause(){
+  pause.setAttribute('aria-label', paused ? 'Включить фоновое видео' : 'Пауза фона');
+  pause.querySelector('path').setAttribute('d',paused?'M6 4v16l13-8Z':'M8 5v14M16 5v14');
+}
+pause.onclick = () => {paused=!paused; renderPause(); playback();};
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback();}).observe($('.hero'));
+document.addEventListener('visibilitychange',playback);
+function select(index) {
+  current = (index + 6) % 5 - 1;
+  const reel = current === -1;
+  $('.hero').dataset.project = current;
+  $('.hero').classList.toggle('show-film',reel);
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===current);cards[i].hidden=i===current;});
+  tabs.forEach((t,i)=>t.setAttribute('aria-current',String(i===current+1)));
+  const title = reel ? 'Шоурил' : cards[current].querySelector('b').textContent;
+  $('.title').textContent=title;
+  $('.title').setAttribute('aria-label',reel?'Смотреть шоурил':'Открыть проект '+title);
+  $('.headline .eyebrow').firstChild.nextSibling.textContent = reel ? 'DTM Studio  /  ' : 'Проект  /  ';
+  $('.headline .eyebrow span').textContent=reel?'3D-анимация':cards[current].querySelector('small').textContent;
+  $('.watch span:last-child').firstChild.textContent=reel?'На весь экран':'Шоурил';
+  $('.count b').textContent='0'+(current+2);
+  $('.track').style.setProperty('--offset',(current+1)*100+'%');
+  playback();
+}
+cards.forEach((c,i)=>{if(i)c.querySelector('img').src=slides[i].querySelector('img').src;});
+tabs.forEach((t,i)=>t.onclick=()=>i-1===current?$('.title').click():select(i-1));
+$('.title').onclick=()=>current===-1?$('.watch').click():cards[current].click();
+renderPause();
+select(-1);
 const move = step => select(current + step);
 $('.next').onclick = () => move(1);
 $('.prev').onclick = () => move(-1);
@@ -62,7 +82,7 @@ document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false);
 });
 document.addEventListener('keydown', event => {
-  if ($('dialog[open]')) return;
+  if (event.target.matches('input,textarea') || $('dialog[open]')) return;
   if (event.key === 'Escape' && $('nav.open')) {setMenu(false); menu.focus();}
   if ($('.hero').getBoundingClientRect().bottom < innerHeight / 3) return;
   if (event.key === 'ArrowLeft') move(-1);
@@ -78,13 +98,30 @@ for (const modal of all('dialog')) {
         event.clientY < rect.top || event.clientY > rect.bottom)) modal.close();
   });
 }
-const movie = $('video');
 all('[data-reel]').forEach(button => button.onclick = () => {
-  $('#reel').showModal();
-  movie.play().catch(() => { movie.controls = true; });
+  bg.pause();
+  player.showModal();
+  movie.play().catch(()=>{movie.controls=true;});
+  if (movie.requestFullscreen) movie.requestFullscreen().catch(()=>{});
+  else if(movie.webkitEnterFullscreen && movie.readyState) movie.webkitEnterFullscreen();
 });
-$('#reel').onclose = () => {movie.pause(); movie.currentTime = 0;};
-
+player.onclose=()=>{movie.pause();movie.currentTime=0;playback();};
+movie.onended=()=>{if(document.fullscreenElement===movie)document.exitFullscreen().catch(()=>{});player.close();};
+const split = $('.compare input');
+function compare(){
+  $('.compare').style.setProperty('--split', split.value+'%');
+  split.setAttribute('aria-valuetext', $('.bd-left').textContent+' '+split.value+'%, финал '+(100-split.value)+'%');
+}
+split.oninput=compare;
+all('[data-stage]').forEach(button=>button.onclick=()=>{
+  all('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  $('.before').src='assets/day-'+button.dataset.stage+'.webp';
+  $('.before').alt=button.dataset.stage==='shoot'?'Съёмка на зелёном фоне':'Героиня без зелёного фона';
+  $('.bd-left').textContent=button.textContent;
+  if(+split.value<10) split.value=65;
+  compare();
+});
+compare();
 const project = $('#project');
 all('.card').forEach(button => button.onclick = () => {
   const img = button.querySelector('img');
